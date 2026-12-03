@@ -16,7 +16,7 @@ Preview your Hyprland workspaces while switching. Works with your mouse too.
 - No chrome: transparent cards with no wallpaper or dimming — only the focused window gets an accent border, tracking live focus.
 - Click any window tile to focus it directly; clicking empty card space switches to that workspace.
 - Stays open while you keep working: any window or workspace action resets the auto-hide countdown; it only closes after a quiet spell.
-- Horizontal row or vertical column: set `orientation` to `"vertical"` for a side-centered column (pick the side with `verticalSide`: `"right"` or `"left"`).
+- Horizontal row or vertical column: choose vertical in the settings for a side-centered column, on the left or right.
 - Shows current wallpaper and theme styling, with the focused workspace highlighted.
 - Follows the focused monitor and avoids a bottom-positioned bar (or a side-positioned bar in vertical mode).
 - Captures one still thumbnail per window; no live capture or idle GPU work.
@@ -31,14 +31,26 @@ Requires Omarchy Quattro with Hyprland and Quickshell. There are no external dep
 
 ## Configure
 
-Edit `~/.config/omarchy/plugins/pablopunk.workspace-overview/WorkspaceOverview.qml`.
-Available settings include `duration` (1300 ms), `cardWidth`, `cardGap`, `panelMargin`, `sideMargin` (vertical edge distance), `edgeEnabled` (true), `edgeHeight`, `edgeWidth`, `orientation` (`"horizontal"` or `"vertical"`), and `verticalSide` (`"right"` or `"left"`).
+Click the Workspace Peek icon in the bar. Changes apply immediately.
 
-Restart after code changes:
+If you installed an earlier version, add the icon with:
 
 ```sh
-omarchy restart shell
+omarchy plugin enable pablopunk.workspace-overview --section right
 ```
+
+Settings are saved on the widget's entry in `~/.config/omarchy/shell.json`, so they survive plugin updates. Removing the icon from the bar resets them to the defaults.
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `orientation` | `"horizontal"` | `"horizontal"` row or `"vertical"` column |
+| `verticalSide` | `"right"` | Side for the column: `"left"` or `"right"` |
+| `edgeEnabled` | `true` | Show on mouse over the screen edge |
+| `duration` | `1300` | Time it stays open, in ms |
+| `cardWidth` | `112` | Preview width |
+| `cardGap` | `10` | Gap between previews |
+| `panelMargin` | `44` | Distance from the bottom edge (horizontal) |
+| `sideMargin` | `12` | Distance from the side edge (vertical) |
 
 ## Commands
 

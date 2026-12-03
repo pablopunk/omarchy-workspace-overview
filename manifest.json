@@ -2,15 +2,24 @@
   "schemaVersion": 1,
   "id": "pablopunk.workspace-overview",
   "name": "Workspace Peek",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": "Pablo P Varela",
   "license": "MIT",
   "description": "Preview your Hyprland workspaces while switching",
   "kinds": [
-    "panel"
+    "panel",
+    "bar-widget"
   ],
   "keepLoaded": true,
   "entryPoints": {
-    "panel": "WorkspaceOverview.qml"
+    "panel": "WorkspaceOverview.qml",
+    "barWidget": "SettingsWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Workspace Peek",
+    "description": "Change how the workspace overview looks and opens",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
   }
 }

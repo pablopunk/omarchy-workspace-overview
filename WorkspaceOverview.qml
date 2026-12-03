@@ -7,14 +7,15 @@ import Quickshell.Hyprland
 import qs.Commons
 import qs.Ui
 import "Workspaces.js" as Workspaces
+import "Settings.js" as Settings
 
 // Workspace switcher overlay.
 //
 // A strip of miniature monitor previews, one per Hyprland workspace. Appears
 // whenever the focused workspace changes or the pointer touches the screen
 // edge, and hides after a short delay. The focused workspace is highlighted
-// with the theme accent. Set `orientation` to "vertical" for a side-centered
-// column instead of the default bottom-centered row.
+// with the theme accent. It is a bottom-centered row or a side-centered column,
+// as chosen in the settings popup of the bar widget.
 //
 // Window thumbnails are single-frame toplevel exports. Capture sources exist
 // only while the overlay is open, keeping compositor and battery cost brief.
@@ -27,18 +28,42 @@ Item {
   property string omarchyPath: ""
 
   property bool opened: false
-  property int duration: 1300
-  property int cardWidth: Style.space(112)
-  property int cardGap: Style.space(10)
+  // User settings, read from the bar widget's entry in shell.json. Without the
+  // widget in the bar, every value is its default. The file is watched here
+  // because the shell's barConfig for panels can lag one change behind.
+  readonly property string pluginId: "pablopunk.workspace-overview"
+  property var settings: Settings.normalize(null)
+
+  function loadSettings(text) {
+    try {
+      var config = JSON.parse(text)
+      root.settings = Settings.normalize(Settings.findEntry(config.bar, root.pluginId))
+    } catch (e) {
+      // Half-written or invalid file: keep the current settings.
+    }
+  }
+
+  FileView {
+    id: configFile
+    path: Quickshell.env("HOME") + "/.config/omarchy/shell.json"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.loadSettings(text())
+  }
+
+  readonly property int duration: settings.duration
+  readonly property int cardWidth: Style.space(settings.cardWidth)
+  readonly property int cardGap: Style.space(settings.cardGap)
   property int outerPad: Style.space(10)
-  property int panelMargin: Style.space(44)
-  property int sideMargin: Style.space(12)
+  readonly property int panelMargin: Style.space(settings.panelMargin)
+  readonly property int sideMargin: Style.space(settings.sideMargin)
   property int maxCardWidth: Style.space(360)
-  property bool edgeEnabled: true
+  readonly property bool edgeEnabled: settings.edgeEnabled
   property int edgeHeight: Style.space(6)
   property int edgeWidth: Style.space(6)
-  property string orientation: "horizontal" // "horizontal" or "vertical"
-  property string verticalSide: "right" // vertical strip/edge side: "left" or "right"
+  readonly property string orientation: settings.orientation // "horizontal" or "vertical"
+  readonly property string verticalSide: settings.verticalSide // "left" or "right"
 
   // Anything but an explicit "vertical" falls back to the horizontal row.
   readonly property bool isVertical: root.orientation === "vertical"
